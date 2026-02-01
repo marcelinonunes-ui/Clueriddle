@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <title>Onde Está o Enigma?</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="assets/logo.svg" class="logo" alt="Onde Está o Enigma">
+      <div>
+        <div class="title">ONDE ESTÁ O ENIGMA?</div>
+        <div class="subtitle">Unidade de Crimes Improváveis • Modo Detetive</div>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="chip"><span>Tempo</span><b id="timeLeft">—</b></div>
+      <div class="chip"><span>Etapa</span><b id="step">—</b></div>
+      <div class="chip"><span>Local</span><b id="current">—</b></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel dossier">
+      <div class="panelHead">
+        <h2>Dossiê do Caso</h2>
+        <div class="actions">
+          <button class="btn primary" id="newCaseBtn">Novo Caso</button>
+          <button class="btn" id="resetBtn">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="caseGrid">
+        <div class="caseCard">
+          <div class="label">Crime</div>
+          <div class="big" id="caseTitle">—</div>
+          <div class="muted" id="caseFlavor">—</div>
+
+          <div class="hr"></div>
+
+          <div class="label">Perfil do Suspeito (incompleto)</div>
+          <div class="mono" id="suspectProfile">—</div>
+
+          <div class="hr"></div>
+
+          <div class="label">Mandado</div>
+          <div class="row">
+            <select id="warrantSelect"></select>
+            <button class="btn good" id="issueWarrantBtn">Emitir</button>
+          </div>
+          <div class="muted small">No modo detetive: algumas características podem enganar.</div>
+
+          <div class="hr"></div>
+
+          <div class="row">
+            <button class="btn bad" id="captureBtn">Tentar Captura</button>
+            <button class="btn" id="hintBtn">Pedir Dica (custa tempo)</button>
+          </div>
+        </div>
+
+        <div class="caseCard">
+          <div class="label">Passaporte</div>
+          <div class="passport">
+            <div class="passportTop">
+              <div class="passportTitle">PASSAPORTE • DETETIVE</div>
+              <div class="passportNo">Nº <span id="passportNo">—</span></div>
+            </div>
+            <div class="stamps" id="stamps"></div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="label">Testemunhas (NPC)</div>
+          <div class="witness" id="npcTalk">—</div>
+
+          <div class="hr"></div>
+
+          <div class="label">Pistas do local</div>
+          <div class="clues mono" id="clues">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel map">
+      <div class="panelHead">
+        <h2>Mapa Operacional</h2>
+        <div class="muted small">Escolhe um destino. Cada viagem consome horas.</div>
+      </div>
+
+      <div class="filters">
+        <input id="search" placeholder="Pesquisar país…" />
+        <button class="btn" id="toggleAllBtn">Mostrar: Próximos</button>
+      </div>
+
+      <div class="mapGrid" id="mapGrid"></div>
+    </section>
+
+    <section class="panel log">
+      <div class="panelHead">
+        <h2>Registo</h2>
+        <div class="muted small">Tudo fica guardado (offline).</div>
+      </div>
+      <div class="logBox" id="logBox"></div>
+    </section>
+
+    <footer class="footer muted small">
+      <span>Instalação: abre em HTTPS/localhost → “Adicionar ao ecrã principal”. Offline via Service Worker.</span>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // regista service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+    }
+  </script>
+</body>
+</html>

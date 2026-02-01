@@ -1,0 +1,11 @@
+{
+  "name": "Onde Está o Enigma?",
+  "short_name": "Enigma",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#0b0f1a",
+  "icons": [
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
